@@ -3,257 +3,216 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090b12">
 <title>AI Video Studio</title>
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#090b12;color:white;font-family:Arial,sans-serif}
-header{padding:18px;border-bottom:1px solid #252938;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:21px;font-weight:bold}
-.logo span{color:#a78bfa}
-main{width:92%;max-width:650px;margin:28px auto}
-h1{font-size:28px}
-.subtitle{color:#9ca3af;line-height:1.5}
-.card{background:#141824;border:1px solid #292f40;border-radius:15px;padding:18px;margin:18px 0}
-label{display:block;margin:15px 0 9px;font-weight:bold}
-input,textarea,select{width:100%;background:#0c101a;color:white;border:1px solid #343b50;border-radius:10px;padding:13px;font-size:15px}
-textarea{min-height:120px;resize:vertical}
-button{width:100%;padding:15px;background:linear-gradient(100deg,#7c3aed,#a855f7);color:white;font-size:16px;font-weight:bold;border:0;border-radius:10px;cursor:pointer;margin-top:12px}
-button.secondary{background:#293047}
-button:disabled{opacity:.5}
-.hidden{display:none!important}
-.muted{color:#9ca3af}
-.status{color:#c4b5fd;line-height:1.5}
-.preview{min-height:150px;background:#090b12;border:1px dashed #444b60;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#9ca3af}
-footer{text-align:center;padding:25px;color:#777f91;font-size:13px}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #090b12;
+  color: white;
+}
+
+header {
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid #25243a;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #a78bfa;
+}
+
+header p {
+  color: #aaa;
+  font-size: 13px;
+}
+
+main {
+  max-width: 700px;
+  margin: 35px auto;
+  padding: 20px;
+}
+
+h2 { margin-bottom: 8px; }
+
+.subtitle {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+.panel {
+  background: #111522;
+  border: 1px solid #292a43;
+  border-radius: 16px;
+  padding: 22px;
+}
+
+label {
+  display: block;
+  margin: 18px 0 9px;
+  font-size: 14px;
+  color: #ddd;
+}
+
+textarea, select {
+  width: 100%;
+  background: #090d18;
+  color: white;
+  border: 1px solid #353650;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 15px;
+  outline: none;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+select { cursor: pointer; }
+
+textarea:focus, select:focus {
+  border-color: #9b7aff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #7650e8, #a855f7);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.status {
+  display: none;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  background: #191d2c;
+  color: #ddd;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.status a {
+  color: #c4a7ff;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  padding: 25px;
+  font-size: 12px;
+}
+
+@media(max-width: 500px) {
+  main { margin: 15px auto; }
+  .grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 
 <body>
+
 <header>
-  <div class="logo">🎬 AI <span>Video Studio</span></div>
-  <div id="headerUser" class="muted">Free Creator Studio</div>
+  <div class="logo">✦ AI Video Studio</div>
+  <p>Imagine it. Describe it. Create it.</p>
 </header>
 
 <main>
-  <h1>Create AI Videos ✨</h1>
-  <p class="subtitle">Create anime, realistic, cinematic and 3D video ideas with AI.</p>
+  <h2>Create Your Video</h2>
+  <p class="subtitle">
+    Turn your imagination into cinematic videos.
+  </p>
 
-  <!-- AUTHENTICATION -->
-  <section id="authSection" class="card">
-    <h2 id="authTitle">Join AI Video Studio</h2>
-    <p class="muted">Create an account or sign in to continue.</p>
+  <section class="panel">
 
-    <label for="email">Email address</label>
-    <input id="email" type="email" autocomplete="email" placeholder="Enter your email">
+    <label for="prompt">Describe your video</label>
+    <textarea id="prompt"
+      maxlength="5000"
+      placeholder="Example: A young hero standing on a mountain while a beautiful sunset fills the sky..."></textarea>
 
-    <label for="password">Password</label>
-    <input id="password" type="password" autocomplete="current-password" placeholder="At least 10 characters">
-
-    <button id="authButton" onclick="authenticate()">Create Account</button>
-    <button class="secondary" id="switchButton" onclick="switchAuth()">Already a member? Login</button>
-    <p id="authStatus" class="status"></p>
-  </section>
-
-  <!-- MEMBER DASHBOARD -->
-  <section id="dashboard" class="hidden">
-    <section class="card">
-      <h2>👋 Welcome, Creator!</h2>
-      <p id="memberEmail" class="muted"></p>
-      <h3>Daily Free Generations</h3>
-      <p id="quota" class="status">Checking your allowance...</p>
-      <button class="secondary" onclick="logout()">Logout</button>
-    </section>
-
-    <!-- VIDEO STUDIO -->
-    <section class="card">
-      <h2>🎬 Video Generator</h2>
-
-      <label for="prompt">Describe your video</label>
-      <textarea id="prompt" maxlength="5000" placeholder="An anime hero walking through a magical forest..."></textarea>
-
-      <label for="style">Video style</label>
-      <select id="style">
-        <option>Anime</option>
-        <option>Realistic</option>
-        <option>3D Animation</option>
-        <option>Cinematic</option>
-        <option>Cartoon</option>
-        <option>Fantasy</option>
-        <option>Science Fiction</option>
-        <option>Documentary</option>
-      </select>
-
-      <label for="duration">Video duration</label>
-      <select id="duration">
-        <option value="5">5 Seconds</option>
-        <option value="10">10 Seconds</option>
-        <option value="15">15 Seconds</option>
-      </select>
-
-      <label for="format">Video format</label>
-      <select id="format">
-        <option value="9:16">9:16 Portrait</option>
-        <option value="16:9">16:9 Landscape</option>
-        <option value="1:1">1:1 Square</option>
-      </select>
-
-      <button id="generateButton" onclick="generateVideo()">✨ Generate Video</button>
-      <p id="videoStatus" class="status"></p>
-    </section>
-
-    <section class="card">
-      <h3>🎥 Video Preview</h3>
-      <div class="preview" id="preview">
-        Your generated video will appear here.
+    <div class="grid">
+      <div>
+        <label for="style">Video style</label>
+        <select id="style">
+          <option value="Anime">Anime</option>
+          <option value="Realistic">Realistic</option>
+          <option value="3D Animation">3D Animation</option>
+          <option value="Cinematic">Cinematic</option>
+        </select>
       </div>
-    </section>
+
+      <div>
+        <label for="duration">Duration</label>
+        <select id="duration">
+          <option value="5">5 seconds</option>
+          <option value="10">10 seconds</option>
+          <option value="15">15 seconds</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="ratio">Video format</label>
+        <select id="ratio">
+          <option value="9:16">9:16 — Shorts / Reels</option>
+          <option value="16:9">16:9 — YouTube</option>
+          <option value="1:1">1:1 — Square</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="generateBtn" onclick="generateVideo()">
+      ✨ Generate Video
+    </button>
+
+    <div class="status" id="status"></div>
+
   </section>
 </main>
 
-<footer>AI Video Studio © 2026</footer>
+<footer>
+  AI Video Studio · Personal Creation Space
+</footer>
 
 <script>
-const API = "https://ai-video-backend.mohdraazan042.workers.dev";
-
-let authMode = "register";
-let token = sessionStorage.getItem("avs_token") || "";
-
-async function api(path, options = {}) {
-  const headers = {
-    "Content-Type": "application/json",
-    ...(options.headers || {})
-  };
-
-  if (token) headers.Authorization = "Bearer " + token;
-
-  const response = await fetch(API + path, {
-    ...options,
-    headers
-  });
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.error || "Request failed.");
-  }
-
-  return data;
-}
-
-function switchAuth() {
-  authMode = authMode === "register" ? "login" : "register";
-
-  document.getElementById("authTitle").textContent =
-    authMode === "register" ? "Join AI Video Studio" : "Welcome Back";
-
-  document.getElementById("authButton").textContent =
-    authMode === "register" ? "Create Account" : "Login";
-
-  document.getElementById("switchButton").textContent =
-    authMode === "register"
-      ? "Already a member? Login"
-      : "New member? Create Account";
-
-  document.getElementById("password").value = "";
-  document.getElementById("authStatus").textContent = "";
-}
-
-async function authenticate() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const status = document.getElementById("authStatus");
-  const button = document.getElementById("authButton");
-
-  if (!email || !password) {
-    status.textContent = "Please enter your email and password.";
-    return;
-  }
-
-  button.disabled = true;
-  status.textContent = "Please wait...";
-
-  try {
-    const path = authMode === "register" ? "/register" : "/login";
-
-    const result = await api(path, {
-      method: "POST",
-      body: JSON.stringify({ email, password })
-    });
-
-    token = result.token;
-    sessionStorage.setItem("avs_token", token);
-
-    await showDashboard();
-
-  } catch (error) {
-    status.textContent = error.message;
-  } finally {
-    button.disabled = false;
-  }
-}
-
-async function showDashboard() {
-  try {
-    const result = await api("/me");
-
-    document.getElementById("authSection").classList.add("hidden");
-    document.getElementById("dashboard").classList.remove("hidden");
-
-    document.getElementById("memberEmail").textContent =
-      result.member.email;
-
-    document.getElementById("headerUser").textContent =
-      result.member.email;
-
-    await loadQuota();
-
-  } catch (error) {
-    token = "";
-    sessionStorage.removeItem("avs_token");
-    document.getElementById("authSection").classList.remove("hidden");
-    document.getElementById("dashboard").classList.add("hidden");
-  }
-}
-
-async function loadQuota() {
-  const quota = document.getElementById("quota");
-
-  try {
-    const result = await api("/quota");
-
-    quota.textContent =
-      result.remaining + " of " + result.limit +
-      " daily generations remaining.";
-
-  } catch (error) {
-    quota.textContent = error.message;
-  }
-}
-
-async function logout() {
-  try {
-    await api("/logout", { method: "POST" });
-  } catch (error) {
-    console.log("Logout request failed.");
-  }
-
-  token = "";
-  sessionStorage.removeItem("avs_token");
-
-  document.getElementById("dashboard").classList.add("hidden");
-  document.getElementById("authSection").classList.remove("hidden");
-  document.getElementById("headerUser").textContent = "Free Creator Studio";
-  document.getElementById("password").value = "";
-}
+const API_URL =
+  "https://ai-video-backend.mohdraazan042.workers.dev";
 
 async function generateVideo() {
   const prompt = document.getElementById("prompt").value.trim();
-  const status = document.getElementById("videoStatus");
-  const preview = document.getElementById("preview");
-  const button = document.getElementById("generateButton");
+  const style = document.getElementById("style").value;
+  const duration = Number(document.getElementById("duration").value);
+  const ratio = document.getElementById("ratio").value;
+
+  const button = document.getElementById("generateBtn");
+  const status = document.getElementById("status");
+
+  status.style.display = "block";
 
   if (!prompt) {
     status.textContent = "Please describe your video first.";
@@ -261,38 +220,44 @@ async function generateVideo() {
   }
 
   button.disabled = true;
-  status.textContent = "Connecting to backend...";
-  preview.textContent = "Please wait...";
+  button.textContent = "Connecting...";
+
+  status.textContent = "Sending your video request...";
 
   try {
-    const result = await api("/generate", {
+    const response = await fetch(API_URL + "/generate", {
       method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
       body: JSON.stringify({
         prompt,
-        style: document.getElementById("style").value,
-        duration: document.getElementById("duration").value,
-        format: document.getElementById("format").value
+        style,
+        duration,
+        ratio
       })
     });
 
-    status.textContent = result.message || "Request received.";
-    preview.textContent = "Video generation is not connected yet.";
+    const data = await response.json();
 
-    await loadQuota();
+    if (!response.ok) {
+      status.textContent =
+        data.message || data.error || "Video service is not ready yet.";
+      return;
+    }
+
+    status.textContent =
+      data.message || "Your request was received.";
 
   } catch (error) {
-    status.textContent = error.message;
-    preview.textContent = "No video was generated.";
-    await loadQuota();
-
+    status.textContent =
+      "Could not connect to the video server. Please try again.";
   } finally {
     button.disabled = false;
+    button.textContent = "✨ Generate Video";
   }
 }
-
-if (token) {
-  showDashboard();
-}
 </script>
+
 </body>
 </html>
