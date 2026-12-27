@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>AI Video Studio</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #090b12;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 20px;
+  border-bottom: 1px solid #252938;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #a78bfa;
+}
+
+main {
+  width: 92%;
+  max-width: 650px;
+  margin: 30px auto;
+}
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #9ca3af;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+.card {
+  background: #141824;
+  border: 1px solid #292f40;
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+textarea, select {
+  width: 100%;
+  background: #0c101a;
+  color: white;
+  border: 1px solid #343b50;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 15px;
+  outline: none;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+select {
+  margin-bottom: 18px;
+}
+
+textarea:focus, select:focus {
+  border-color: #9b7cff;
+}
+
+.upload {
+  display: block;
+  background: #20283a;
+  padding: 15px;
+  text-align: center;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 12px;
+  color: #c4b5fd;
+}
+
+.upload input {
+  display: none;
+}
+
+#imagePreview {
+  display: none;
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  margin-top: 12px;
+  border-radius: 10px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(100deg, #7c3aed, #a855f7);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: .8;
+}
+
+.preview {
+  min-height: 190px;
+  background: #090b12;
+  border: 1px dashed #444b60;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  color: #9ca3af;
+}
+
+#status {
+  color: #c4b5fd;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777f91;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎬 AI <span>Video Studio</span></div>
+  <div>☰</div>
+</header>
+
+<main>
+
+  <h1>Create AI Videos ✨</h1>
+  <p class="subtitle">
+    Turn your imagination into videos with AI.
+    Create anime, realistic, cinematic and 3D videos.
+  </p>
+
+  <section class="card">
+
+    <label for="prompt">Describe your video</label>
+
+    <textarea id="prompt"
+      placeholder="Example: An anime boy walking through a magical forest at sunset, cinematic lighting..."></textarea>
+
+    <label style="margin-top:20px">Video style</label>
+
+    <select id="style">
+      <option>Anime</option>
+      <option>Realistic</option>
+      <option>3D Animation</option>
+      <option>Cinematic</option>
+      <option>Cartoon</option>
+      <option>Fantasy</option>
+      <option>Science Fiction</option>
+      <option>Documentary</option>
+    </select>
+
+    <label>Video duration</label>
+
+    <select id="duration">
+      <option value="5">5 Seconds</option>
+      <option value="10">10 Seconds</option>
+      <option value="15">15 Seconds</option>
+    </select>
+
+    <label>Video format</label>
+
+    <select id="format">
+      <option value="9:16">9:16 Portrait (Shorts/Reels)</option>
+      <option value="16:9">16:9 Landscape (YouTube)</option>
+      <option value="1:1">1:1 Square</option>
+    </select>
+
+    <label class="upload">
+      📷 Upload an image (optional)
+      <input type="file" id="image"
+        accept="image/png,image/jpeg,image/webp">
+    </label>
+
+    <img id="imagePreview" alt="Selected image preview">
+
+  </section>
+
+  <button onclick="generateVideo()">
+    ✨ Generate Video
+  </button>
+
+  <p id="status"></p>
+
+  <section class="card" style="margin-top:25px">
+
+    <h3>🎥 Video Preview</h3>
+
+    <div class="preview" id="preview">
+      Your generated video will appear here.
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  AI Video Studio © 2026
+</footer>
+
+<script>
+const imageInput = document.getElementById("image");
+const imagePreview = document.getElementById("imagePreview");
+
+imageInput.addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    this.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Please choose an image smaller than 5 MB.");
+    this.value = "";
+    return;
+  }
+
+  imagePreview.src = URL.createObjectURL(file);
+  imagePreview.style.display = "block";
+});
+
+function generateVideo() {
+  const prompt = document.getElementById("prompt").value.trim();
+  const style = document.getElementById("style").value;
+  const duration = document.getElementById("duration").value;
+  const format = document.getElementById("format").value;
+
+  if (!prompt) {
+    alert("Please describe your video first!");
+    return;
+  }
+
+  document.getElementById("status").textContent =
+    "Your video settings are ready! AI generation will be connected in the next development step.";
+
+  document.getElementById("preview").innerHTML =
+    "<div><div style='font-size:35px'>🎬</div>" +
+    "<h3>Ready for AI generation</h3>" +
+    "<p>Style: " + style + "</p>" +
+    "<p>Duration: " + duration + " seconds</p>" +
+    "<p>Format: " + format + "</p>" +
+    "<p>Your prompt has been saved in this session.</p>" +
+    "</div>";
+}
+</script>
+
+</body>
+</html>
